@@ -18,7 +18,7 @@ Track lengths are not always known. Totals count such plays in `unknown_duration
 
 ## Pages
 
-[History](/api/operations/history/) returns a `next` value. Send it back as `before` to get the next page. It is `null` on
+[History](../api/operations/history/) returns a `next` value. Send it back as `before` to get the next page. It is `null` on
 the last page.
 
 ```sh
@@ -76,6 +76,6 @@ A `304` saves the download, but it still counts as a read. Browsers do this by t
 ## Calls from a browser
 
 A page on another origin can call the API only when the server sets
-[`FEMME_CORS_ORIGIN`](/self-hosting/#settings). The two ListenBrainz submission routes accept every origin.
+[`FEMME_CORS_ORIGIN`](../self-hosting/#settings). The two ListenBrainz submission routes accept every origin.
 
 `api.femme.elisiei.cc` does not set it, so call that server from your backend, not from a page.

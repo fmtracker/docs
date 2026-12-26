@@ -67,6 +67,6 @@ curl "$FMTRACKER/v1/users/<name>/top/artists"
 
 ## Next steps
 
-- [Authentication](/authentication/) explains which token to use where.
-- [Submit plays](/guides/submit-plays/) covers now playing, batches and retries.
-- [Players and scrobblers](/connect/players/) records plays without any code.
+- [Authentication](../authentication/) explains which token to use where.
+- [Submit plays](../guides/submit-plays/) covers now playing, batches and retries.
+- [Players and scrobblers](../connect/players/) records plays without any code.

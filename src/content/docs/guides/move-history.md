@@ -30,7 +30,7 @@ curl -H "Authorization: Bearer $SESSION" --data-binary @history.jsonl "$FMTRACKE
 ```
 
 The answer has an `id`. The server works in the background, and
-[`GET /v1/me/imports/{id}`](/api/operations/getimport/) shows how far it is. `finished_at` is `null` until it is done.
+[`GET /v1/me/imports/{id}`](../../api/operations/getimport/) shows how far it is. `finished_at` is `null` until it is done.
 
 A file has at most 32 MB and 500,000 entries. Split a larger one that has one object per line:
 

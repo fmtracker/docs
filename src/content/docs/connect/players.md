@@ -3,14 +3,14 @@ title: Players and scrobblers
 description: Record what you play on Linux, Windows, in a browser or in any ListenBrainz player.
 ---
 
-Each of these needs the server address and an [API token](/quickstart/#2-create-an-api-token).
+Each of these needs the server address and an [API token](../../quickstart/#2-create-an-api-token).
 
 | You listen on | Use |
 |---|---|
 | Linux or Windows | [macht](#linux-and-windows) |
 | A website such as YouTube Music | [Web Scrobbler](#browser) |
 | An app that supports ListenBrainz | [its ListenBrainz settings](#listenbrainz-players) |
-| An app made for Last.fm | [its server address](/connect/lastfm/) |
+| An app made for Last.fm | [its server address](../../connect/lastfm/) |
 | Discord | [ahorn](https://github.com/fmtracker/ahorn), a bot that shows what you play |
 
 ## Linux and Windows
@@ -40,4 +40,4 @@ listenbrainz.org, so it does not reach FmTracker.
 ## ListenBrainz players
 
 Most players ask for the base address, such as `https://api.femme.elisiei.cc`, and a token. The routes are
-[`/1/submit-listens`](/api/operations/submitlistens/) and [`/1/validate-token`](/api/operations/validatetoken/).
+[`/1/submit-listens`](../../api/operations/submitlistens/) and [`/1/validate-token`](../../api/operations/validatetoken/).

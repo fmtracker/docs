@@ -4,6 +4,8 @@ import starlightOpenAPI, { openAPISidebarGroups } from 'starlight-openapi';
 import { taggedSpec } from './spec.mjs';
 
 export default defineConfig({
+	site: 'https://fmtracker.github.io',
+	base: '/docs',
 	integrations: [
 		starlight({
 			title: 'FmTracker Docs',

@@ -3,7 +3,7 @@ title: Show live now playing
 description: Follow what someone is listening to without polling.
 ---
 
-[`GET /v1/users/{username}/now-playing`](/api/operations/streamnowplaying/) is a stream of server-sent events. The first event
+[`GET /v1/users/{username}/now-playing`](../../api/operations/streamnowplaying/) is a stream of server-sent events. The first event
 comes at once, and another follows within about a second of each change.
 
 On a server that lets your website call it:
@@ -19,13 +19,13 @@ live.addEventListener('now_playing', (event) => {
 });
 ```
 
-The server needs your website in [`FEMME_CORS_ORIGIN`](/self-hosting/#settings). `api.femme.elisiei.cc` does not set it,
+The server needs your website in [`FEMME_CORS_ORIGIN`](../../self-hosting/#settings). `api.femme.elisiei.cc` does not set it,
 so read its streams in your backend.
 
 ## Private profiles
 
 A private profile needs an `Authorization` header, which `EventSource` in a browser cannot send. Use `fetch`
-and read the body as it arrives, or use [libjs](/connect/libraries/#javascript-and-typescript), which sends the token:
+and read the body as it arrives, or use [libjs](../../connect/libraries/#javascript-and-typescript), which sends the token:
 
 ```ts
 for await (const playing of client.watchNowPlaying('ada')) {

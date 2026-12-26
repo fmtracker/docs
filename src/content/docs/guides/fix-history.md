@@ -7,23 +7,23 @@ All of these need a session token.
 
 ## Edit one play
 
-[`PATCH /v1/scrobbles/{id}`](/api/operations/editscrobble/) gives one play other names. Fields that you leave out stay as they are, and an
+[`PATCH /v1/scrobbles/{id}`](../../api/operations/editscrobble/) gives one play other names. Fields that you leave out stay as they are, and an
 empty `album` takes the play off its album.
 
 If the player sends the play again, the server stores it again under its old names. Use a correction to change those too.
 
 ## Always correct a name
 
-[`POST /v1/me/corrections`](/api/operations/addcorrection/) replaces the name of an artist, album or track in past and new plays. Deleting a
+[`POST /v1/me/corrections`](../../api/operations/addcorrection/) replaces the name of an artist, album or track in past and new plays. Deleting a
 correction does not bring the old names back.
 
 ## Delete plays
 
 :::danger
-The server deletes plays for good. [Export your history](/guides/move-history/#export-everything) first.
+The server deletes plays for good. [Export your history](../../guides/move-history/#export-everything) first.
 :::
 
-[`DELETE /v1/scrobbles`](/api/operations/deletescrobbles/) deletes all plays that match every filter:
+[`DELETE /v1/scrobbles`](../../api/operations/deletescrobbles/) deletes all plays that match every filter:
 
 ```sh
 curl -X DELETE -H "Authorization: Bearer $SESSION" "$FMTRACKER/v1/scrobbles?artist=12&source=import"

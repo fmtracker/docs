@@ -102,5 +102,5 @@ serves `/oauth/authorize` and `/oauth/device` when `AHORN_WEB_LISTEN` is set. It
 
 ## Open streams
 
-Each [live stream](/guides/live-now-playing/) is an open file. femme holds up to 4000 of them, and fewer when `ulimit -n` is below
+Each [live stream](../guides/live-now-playing/) is an open file. femme holds up to 4000 of them, and fewer when `ulimit -n` is below
 4700.

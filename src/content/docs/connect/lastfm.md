@@ -15,7 +15,7 @@ https://api.femme.elisiei.cc/2.0/
 | multi-scrobbler | A Libre.fm client or source with `urlBase`. Needs HTTPS |
 | pylast | Pass `ws_server=("api.femme.elisiei.cc", "/2.0/")` to `_Network`. Needs HTTPS |
 
-To bring your plays along, [import your history](/guides/move-history/#from-lastfm).
+To bring your plays along, [import your history](../../guides/move-history/#from-lastfm).
 
 ## Supported methods
 
@@ -29,14 +29,14 @@ To bring your plays along, [import your history](/guides/move-history/#from-last
 
 ## Differences
 
-- Any `api_key` works for reads. The `client_id` of [your app](/guides/sign-in-users/#register-your-app) raises the read limit, and a
+- Any `api_key` works for reads. The `client_id` of [your app](../../guides/sign-in-users/#register-your-app) raises the read limit, and a
   session key `sk` removes it.
 - The server accepts `api_sig` and does not check it.
-- `track.scrobble` takes 50 plays at a time. [`POST /v1/scrobbles`](/guides/submit-plays/) takes 1000.
+- `track.scrobble` takes 50 plays at a time. [`POST /v1/scrobbles`](../../guides/submit-plays/) takes 1000.
 - Responses are XML unless you send `format=json`.
 
 ## Sign-in in the browser
 
 Desktop and web sign-in need a website that serves the page `/connect/lastfm`, set as
-[`FEMME_WEB_URL`](/self-hosting/#settings). A sign-in token works only with the `api_key` that asked for it. If the app lets
+[`FEMME_WEB_URL`](../../self-hosting/#settings). A sign-in token works only with the `api_key` that asked for it. If the app lets
 you choose the key, use a long random one, and open the app over HTTPS or on `localhost`.

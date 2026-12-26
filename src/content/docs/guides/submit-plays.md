@@ -8,7 +8,7 @@ need a token that may scrobble.
 
 ## Say what is playing
 
-Send [`PUT /v1/now-playing`](/api/operations/setnowplaying/) when a track starts or resumes:
+Send [`PUT /v1/now-playing`](../../api/operations/setnowplaying/) when a track starts or resumes:
 
 ```sh
 curl -X PUT "$FMTRACKER/v1/now-playing" \
@@ -24,7 +24,7 @@ Send `DELETE /v1/now-playing` when the music stops.
 Submit a play when the track is longer than 30 seconds and the user played half of it or 4 minutes,
 whichever comes first. Count only the time spent playing, not pauses.
 
-[`POST /v1/scrobbles`](/api/operations/submitscrobbles/) takes 1 to 1000 plays:
+[`POST /v1/scrobbles`](../../api/operations/submitscrobbles/) takes 1 to 1000 plays:
 
 ```json
 {
@@ -67,7 +67,7 @@ failure or a `5xx` answer. Wait longer after each attempt. Do not retry a `400`,
 ## Send your own covers
 
 A player can send an image for music that no art source knows. Add `cover`, a base64 JPEG, PNG or WebP
-image, to a play or to now playing. [`PUT /v1/me/covers/{track}`](/api/operations/setcover/) takes the image itself as the body.
+image, to a play or to now playing. [`PUT /v1/me/covers/{track}`](../../api/operations/setcover/) takes the image itself as the body.
 
 The cover shows on that user's plays of the track. Other users keep the usual art.
 

@@ -20,7 +20,7 @@ curl "$FMTRACKER/v1/me/apps" \
   -d '{"name":"My app","redirect_uris":["https://app.example.com/callback"]}'
 ```
 
-The answer holds the `client_id`. It is public and is also your [API key](/authentication/#api-keys).
+The answer holds the `client_id`. It is public and is also your [API key](../../authentication/#api-keys).
 
 A redirect address is `https`, `http://127.0.0.1` or `http://[::1]` with any port, or a reverse-domain scheme such as
 `com.example.app:/callback`. Leave `redirect_uris` out for the device flow only. An account can have 10 apps, and an app
@@ -103,4 +103,4 @@ refresh token. When a user signs out, revoke it:
 curl "$FMTRACKER/oauth/revoke" -d token=$ACCESS_TOKEN
 ```
 
-[libjs and libgo](/connect/libraries/) do both flows for you, including the polling.
+[libjs and libgo](../../connect/libraries/) do both flows for you, including the polling.
