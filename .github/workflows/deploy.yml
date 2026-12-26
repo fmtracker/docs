@@ -3,6 +3,8 @@ name: deploy
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: "17 4 * * *" # picks up API changes on the live server
   workflow_dispatch:
 
 permissions:
@@ -22,6 +24,7 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - run: npm run spec
       - run: npm test
       - uses: actions/upload-pages-artifact@v5
         with:
