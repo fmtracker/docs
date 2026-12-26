@@ -1,0 +1,47 @@
+---
+title: Profiles and playlists
+description: Set up a profile, follow people and share playlists.
+---
+
+## Edit a profile
+
+[`PATCH /v1/me`](/api/operations/updateme/) needs a session token and changes only what you send:
+
+| Field | Value |
+|---|---|
+| `username` | Can change 5 times a day. The old name is free for anyone at once, and links to it stop working |
+| `display_name` | Up to 50 characters |
+| `about` | Up to 10,000 characters |
+| `accent` | `default`, `banner` or a color such as `#ffb454`. Pure black and pure white are refused |
+| `is_private` | `true` hides the profile from everyone else |
+
+`PUT /v1/me/avatar` and `PUT /v1/me/banner` take a JPEG, PNG or WebP image of at most 1 MB as the body. The server does
+not look into images. An app that sets a banner works out its color and sends it as `banner_color`.
+
+:::caution[Sanitize the about text]
+The API returns `about` exactly as the user typed it, Markdown and HTML included. Sanitize it before you show
+it as HTML.
+:::
+
+## Leave shouts
+
+Signed-in users can leave [shouts](/api/operations/shout/) of up to 1000 characters on a profile, 30 an hour. The writer and the
+owner of the profile can delete them. A private user cannot shout at others.
+
+## Follow people
+
+`PUT /v1/me/following/{username}` follows someone, and `DELETE` stops it.
+[`GET /v1/me/following/activity`](/api/operations/followingactivity/) says what each of them plays now or played last. Private users
+are missing from every list and count.
+
+## Share a playlist
+
+A playlist holds up to 1000 tracks, each once.
+
+1. [Create the playlist](/api/operations/createplaylist/) with `POST /v1/me/playlists`.
+2. [Create an invitation](/api/operations/invitetoplaylist/) with `POST /v1/playlists/{id}/invite`. The answer holds a key. A new key ends the
+   old one.
+3. Whoever sends that key to [`POST /v1/playlists/{id}/members`](/api/operations/joinplaylist/) can add, move and remove tracks.
+
+A private playlist shows only to its owner, its members and whoever has the key. One user can have 200
+playlists, and a playlist 50 members.

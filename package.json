@@ -1,0 +1,23 @@
+{
+  "name": "docs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build --force",
+    "preview": "astro preview",
+    "test": "npm run build && node scripts/check-links.mjs",
+    "spec": "curl -fsSL https://raw.githubusercontent.com/fmtracker/femme/main/openapi/openapi.yaml -o openapi.yaml"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "^0.43.4",
+    "@fontsource-variable/jetbrains-mono": "^6.0.0",
+    "@fontsource-variable/manrope": "^6.0.0",
+    "astro": "^7.5.3",
+    "starlight-openapi": "^0.27.3",
+    "yaml": "^2.9.1"
+  },
+  "overrides": {
+    "pagefind": "1.5.2"
+  }
+}
