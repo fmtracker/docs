@@ -34,7 +34,7 @@ The same tokens work on the compatible routes, in the form that each protocol ex
 | Routes | How to send the token |
 |---|---|
 | `/v1` | `Authorization: Bearer <token>` |
-| `/1` and `/listenbrainz` | `Authorization: Token <token>` |
+| `/1` and `/webscrobbler` | `Authorization: Token <token>` |
 | `/2.0/` | the `sk` parameter |
 
 ## API keys
