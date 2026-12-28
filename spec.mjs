@@ -10,11 +10,13 @@ const tags = {
 	Catalog: /^\/v1\/(search|artists|albums|tracks|genres|art)(\/|$)/,
 	Social: /^\/v1\/(me\/(loves|following)|shouts|users\/{username}\/(loves|shouts|followers|following))/,
 	Playlists: /^\/v1\/(me\/|users\/{username}\/)?playlists/,
+	'Connected accounts': /^\/v1\/me\/connections/,
 	'Export, import and corrections': /^\/v1\/me\/(export|imports|corrections)/,
 	'Apps and OAuth': /^\/(oauth\/|v1\/(apps\/|me\/(apps|oauth|authorizations)))/,
-	ListenBrainz: /^\/(1\/|listenbrainz)/,
+	ListenBrainz: /^\/(1\/|webscrobbler$)/,
 	'Last.fm': /^\/(2\.0\/|api\/auth\/|v1\/me\/lastfm)/,
-	Server: /^\/(healthz|openapi\.yaml)$/,
+	Admin: /^\/v1\/admin\//,
+	Server: /^\/(healthz|openapi\.yaml|v1\/site)$/,
 };
 
 /** Writes openapi.yaml with a tag on every route and returns the path of the result. */

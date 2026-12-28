@@ -34,7 +34,7 @@ Windows. `macht --list` shows the players it sees.
 address and the token there.
 
 The original [Web Scrobbler](https://web-scrobbler.com) works through ListenBrainz. In its ListenBrainz account settings,
-set the API URL to `https://api.femme.elisiei.cc/listenbrainz` and the token to your API token. Its love button always goes to
+set the API URL to `https://api.femme.elisiei.cc/webscrobbler` and the token to your API token. Its love button always goes to
 listenbrainz.org, so it does not reach FmTracker.
 
 ## ListenBrainz players
