@@ -33,7 +33,7 @@ needs `CREATE` on the database, because the migration adds the extension.
 4. Start the server and the worker:
 
    ```sh
-   docker run -d --restart unless-stopped --env-file .env -p 127.0.0.1:5882:5882 femme
+   docker run -d --restart unless-stopped --env-file .env -p 127.0.0.1:5882:5882 -v femme:/data femme
    docker run -d --restart unless-stopped --env-file .env femme worker
    ```
 
@@ -64,7 +64,12 @@ rate limit. Without a proxy, leave it at `0`, or visitors can choose their own a
 | `FEMME_TRUST_PROXY` | `0` | `1` takes the client address from `X-Forwarded-For` |
 | `FEMME_ANON_RATE` | `120` | Reads per minute and address without a token. `0` is no limit |
 | `FEMME_KEY_RATE` | `600` | Reads per minute and address with an API key. `0` is no limit |
-| `FEMME_LIEBE_URL` | `http://127.0.0.1:8080` | Address of [liebe](#cover-art) |
+| `FEMME_APPLE_MUSIC_TOKEN` | unset | Apple Music token for [cover art](#cover-art) |
+| `FEMME_SPOTIFY_CLIENT_ID` | unset | Spotify app that searches for cover art |
+| `FEMME_SPOTIFY_CLIENT_SECRET` | unset | Secret of that app |
+| `FEMME_SPOTIFY_STATE` | unset, `/data/state.json` in Docker | File that keeps Spotify results and the search count across restarts |
+| `FEMME_APPLE_MUSIC_URL` | `https://api.music.apple.com` | Apple Music |
+| `FEMME_DEEZER_URL` | `https://api.deezer.com` | Deezer |
 | `FEMME_CAA_URL` | `https://coverartarchive.org` | Cover Art Archive |
 | `FEMME_MB_MIRROR_URL` | unset | Your own MusicBrainz mirror |
 | `FEMME_MB_PUBLIC_URL` | `https://musicbrainz.org` | Public MusicBrainz |
@@ -72,8 +77,34 @@ rate limit. Without a proxy, leave it at `0`, or visitors can choose their own a
 
 ## Cover art
 
-[liebe](https://github.com/fmtracker/liebe) finds album and artist images on Apple Music, Spotify and Deezer. Run it next to
-femme and set `FEMME_LIEBE_URL`. Without it, femme uses the Cover Art Archive for albums, then a placeholder.
+The server looks for album and artist images in this order, and shows a placeholder when none has one:
+
+1. Apple Music, if you set `FEMME_APPLE_MUSIC_TOKEN`.
+2. Spotify, for albums played by someone with a connected Spotify account. This needs no credentials here.
+3. Deezer.
+4. A Spotify search, if you set `FEMME_SPOTIFY_CLIENT_ID` and `FEMME_SPOTIFY_CLIENT_SECRET`.
+5. The Cover Art Archive, for albums.
+
+:::caution
+Spotify can block an app for about a day when it searches too much, so femme makes at most 200 searches in 24 hours. Keep
+that count across restarts: mount a volume on `/data` in Docker, or set `FEMME_SPOTIFY_STATE` elsewhere. Each server process
+counts on its own, so run only one.
+:::
+
+### Moving from liebe
+
+Cover art used to need a separate service, liebe. Give the server its values under these names, run `femme migrate`, and stop
+liebe once the new version runs:
+
+| liebe | femme |
+|---|---|
+| `APPLE_MUSIC_TOKEN` | `FEMME_APPLE_MUSIC_TOKEN` |
+| `SPOTIFY_CLIENT_ID` | `FEMME_SPOTIFY_CLIENT_ID` |
+| `SPOTIFY_CLIENT_SECRET` | `FEMME_SPOTIFY_CLIENT_SECRET` |
+| `LIEBE_STATE` | `FEMME_SPOTIFY_STATE`. Keep the file, or in Docker mount liebe's volume on `/data` |
+| `LIEBE_ADDR`, `LIEBE_CORS_ORIGINS` | Not needed |
+
+Remove `FEMME_LIEBE_URL`.
 
 ## Images in a bucket
 
