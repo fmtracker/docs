@@ -15,7 +15,7 @@ description: Set up a profile, follow people and share playlists.
 | `accent` | `default`, `banner` or a color such as `#ffb454`. Pure black and pure white are refused |
 | `is_private` | `true` hides the profile from everyone else |
 
-`PUT /v1/me/avatar` and `PUT /v1/me/banner` take a JPEG, PNG or WebP image of at most 1 MB as the body. The server does
+`PUT /v1/me/avatar` and `PUT /v1/me/banner` take a JPEG, PNG, WebP or GIF image of at most 2 MB as the body. It can be animated. The server does
 not look into images. An app that sets a banner works out its color and sends it as `banner_color`.
 
 :::caution[Sanitize the about text]
