@@ -34,6 +34,13 @@ characters. It replaces all pins there were. `GET /v1/users/{username}/pins` ret
 Signed-in users can leave [shouts](../../api/operations/shout/) of up to 1000 characters on a profile, 30 an hour. The writer and the
 owner of the profile can delete them. A private user cannot shout at others.
 
+With `"item": {"kind": "tracks", "id": 1}` a shout carries a track, or an album with `albums`. The text may then be empty.
+
+## See what two people share
+
+[`GET /v1/users/{username}/shared`](../../api/operations/showshared/) says how many artists you and someone else both play, with up to six
+of them, and suggests the track they play most that you never played or loved. When either of you is private there is no answer.
+
 ## Follow people
 
 `PUT /v1/me/following/{username}` follows someone, and `DELETE` stops it.
