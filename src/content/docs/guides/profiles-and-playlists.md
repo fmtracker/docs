@@ -13,6 +13,7 @@ description: Set up a profile, follow people and share playlists.
 | `display_name` | Up to 50 characters |
 | `about` | Up to 10,000 characters |
 | `accent` | `default`, `banner` or a color such as `#ffb454`. Pure black and pure white are refused |
+| `layout` | The blocks of the profile in their order, such as `[{"type": "shelf", "width": "half"}]`. Each is there once, and an empty list goes back to the standard ones |
 | `is_private` | `true` hides the profile from everyone else |
 
 `PUT /v1/me/avatar` and `PUT /v1/me/banner` take a JPEG, PNG, WebP or GIF image of at most 2 MB as the body. It can be animated. The server does
