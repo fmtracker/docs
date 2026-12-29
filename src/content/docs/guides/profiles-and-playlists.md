@@ -12,7 +12,7 @@ description: Set up a profile, follow people and share playlists.
 | `username` | Can change 5 times a day. The old name is free for anyone at once, and links to it stop working |
 | `display_name` | Up to 50 characters |
 | `about` | Up to 10,000 characters |
-| `accent` | `default`, `banner` or a color such as `#ffb454`. Pure black and pure white are refused |
+| `accent` | `default`, `banner`, `cover`, `week` or a color such as `#ffb454`. Pure black and pure white are refused. With `cover` or `week` the profile has no `accent_color` but an `accent_from`, and the app reads the color off the cover of what plays, or off the top albums of the last 7 days |
 | `layout` | The blocks of the profile in their order, such as `[{"type": "shelf", "width": "half"}]`. Each is there once, and an empty list goes back to the standard ones. With `"visibility": "me"` nobody else gets the block, nor the pins, text, shouts, loves or list of playlists it shows. Blocks made of plays only leave the layout: the plays stay readable |
 | `is_private` | `true` hides the profile from everyone else |
 
