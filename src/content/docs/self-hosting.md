@@ -64,12 +64,15 @@ rate limit. Without a proxy, leave it at `0`, or visitors can choose their own a
 | `FEMME_TRUST_PROXY` | `0` | `1` takes the client address from `X-Forwarded-For` |
 | `FEMME_ANON_RATE` | `120` | Reads per minute and address without a token. `0` is no limit |
 | `FEMME_KEY_RATE` | `600` | Reads per minute and address with an API key. `0` is no limit |
-| `FEMME_APPLE_MUSIC_TOKEN` | unset | Apple Music token for [cover art](#cover-art) |
+| `FEMME_TIDAL_CLIENT_ID` | unset | Tidal app for [cover art](#cover-art), from [developer.tidal.com](https://developer.tidal.com) |
+| `FEMME_TIDAL_CLIENT_SECRET` | unset | Secret of that app |
 | `FEMME_SPOTIFY_CLIENT_ID` | unset | Spotify app that searches for cover art |
 | `FEMME_SPOTIFY_CLIENT_SECRET` | unset | Secret of that app |
 | `FEMME_SPOTIFY_STATE` | unset, `/data/state.json` in Docker | File that keeps Spotify results and the search count across restarts |
-| `FEMME_APPLE_MUSIC_URL` | `https://api.music.apple.com` | Apple Music |
 | `FEMME_DEEZER_URL` | `https://api.deezer.com` | Deezer |
+| `FEMME_ITUNES_URL` | `https://itunes.apple.com` | iTunes |
+| `FEMME_TIDAL_AUTH_URL` | `https://auth.tidal.com` | Tidal sign-in |
+| `FEMME_TIDAL_API_URL` | `https://openapi.tidal.com/v2` | Tidal |
 | `FEMME_CAA_URL` | `https://coverartarchive.org` | Cover Art Archive |
 | `FEMME_MB_MIRROR_URL` | unset | Your own MusicBrainz mirror |
 | `FEMME_MB_PUBLIC_URL` | `https://musicbrainz.org` | Public MusicBrainz |
@@ -79,11 +82,14 @@ rate limit. Without a proxy, leave it at `0`, or visitors can choose their own a
 
 The server looks for album and artist images in this order, and shows a placeholder when none has one:
 
-1. Apple Music, if you set `FEMME_APPLE_MUSIC_TOKEN`.
-2. Spotify, for albums played by someone with a connected Spotify account. This needs no credentials here.
-3. Deezer.
-4. A Spotify search, if you set `FEMME_SPOTIFY_CLIENT_ID` and `FEMME_SPOTIFY_CLIENT_SECRET`.
-5. The Cover Art Archive, for albums.
+1. Spotify, for albums played by someone with a connected Spotify account. This needs no credentials here.
+2. Deezer.
+3. Tidal, if you set `FEMME_TIDAL_CLIENT_ID` and `FEMME_TIDAL_CLIENT_SECRET`.
+4. iTunes, for albums. This needs no credentials.
+5. The Cover Art Archive, for albums with an id at MusicBrainz.
+6. A Spotify search, if you set `FEMME_SPOTIFY_CLIENT_ID` and `FEMME_SPOTIFY_CLIENT_SECRET`.
+
+Owners can re-fetch one cover, or all of them, in the dashboard of the website.
 
 :::caution
 Spotify can block an app for about a day when it searches too much, so femme makes at most 200 searches in 24 hours. Keep
@@ -98,7 +104,7 @@ liebe once the new version runs:
 
 | liebe | femme |
 |---|---|
-| `APPLE_MUSIC_TOKEN` | `FEMME_APPLE_MUSIC_TOKEN` |
+| `APPLE_MUSIC_TOKEN` | Not needed, Apple Music is no longer asked |
 | `SPOTIFY_CLIENT_ID` | `FEMME_SPOTIFY_CLIENT_ID` |
 | `SPOTIFY_CLIENT_SECRET` | `FEMME_SPOTIFY_CLIENT_SECRET` |
 | `LIEBE_STATE` | `FEMME_SPOTIFY_STATE`. Keep the file, or in Docker mount liebe's volume on `/data` |
