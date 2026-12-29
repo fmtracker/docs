@@ -12,7 +12,7 @@ curl -H "Authorization: Bearer $SESSION" "$FMTRACKER/v1/me/export" -o fmtracker.
 ```
 
 The file has one JSON object per line: your plays, loves, corrections, covers, pictures, the shouts you wrote,
-whom you follow and your playlists. An import skips the last four.
+whom you follow, your playlists and your pins. An import skips the last five.
 
 ## Import a file
 

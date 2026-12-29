@@ -23,6 +23,11 @@ The API returns `about` exactly as the user typed it, Markdown and HTML included
 it as HTML.
 :::
 
+## Pin albums and a track
+
+`PUT /v1/me/pins` puts up to 12 albums in an order and one track on the profile, each with a note of up to 300
+characters. It replaces all pins there were. `GET /v1/users/{username}/pins` returns them.
+
 ## Leave shouts
 
 Signed-in users can leave [shouts](../../api/operations/shout/) of up to 1000 characters on a profile, 30 an hour. The writer and the
