@@ -41,6 +41,9 @@ copy names who made it, as `by`, until its user changes it.
 [![What I play](https://fm.elisiei.cc/user/ada/card.svg)](https://fm.elisiei.cc/user/ada)
 ```
 
+Discord shows no SVG, so send it `card.png` there. That one is always in the standard font, and leaves out a title or name in a script the font
+does not have, such as Japanese. Discord keeps the picture it got for an address: add something new, such as `?2`, for another song.
+
 A private profile has no card.
 
 ## Pin albums and a track
