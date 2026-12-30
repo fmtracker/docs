@@ -8,7 +8,7 @@ const tags = {
 	'Users and statistics': /^\/v1\/users($|\/{username}($|\/(now-playing|scrobbles|stats|top)))/,
 	Discovery: /^\/v1\/(charts|me\/(neighbours|recommendations)|users\/{username}\/(similarity|shared))/,
 	Catalog: /^\/v1\/(search|artists|albums|tracks|genres|art)(\/|$)/,
-	Social: /^\/v1\/(me\/(loves|following|pins|eras)|shouts|users\/{username}\/(loves|shouts|followers|following|pins|eras))/,
+	Social: /^\/v1\/(me\/(loves|following|pins|eras|badges)|shouts|users\/{username}\/(loves|shouts|followers|following|pins|eras|badges))/,
 	Playlists: /^\/v1\/(me\/|users\/{username}\/)?playlists/,
 	'Connected accounts': /^\/v1\/me\/connections/,
 	'Export, import and corrections': /^\/v1\/me\/(export|imports|corrections)/,

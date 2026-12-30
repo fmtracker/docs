@@ -37,6 +37,14 @@ Both days belong to it, and without `to` it goes on. A note, a color and a banne
 [`GET /v1/users/{username}/eras`](../../api/operations/listeras/) lists them, latest first, with the plays and the three top albums of each. Send
 `tz` for the time zone the days are in.
 
+## Show badges
+
+What someone plays earns them badges, such as a streak of 365 days or 1,000 plays of one artist. They are worked out at most once an hour.
+[`PUT /v1/me/badges`](../../api/operations/showbadges/) chooses up to three for the profile, such as `{"shown": ["streak", "early"]}`. Until then
+the first three show, and an empty list shows none.
+
+[`GET /v1/users/{username}/badges`](../../api/operations/listbadges/) returns those, and the others too when the user asks.
+
 ## Leave shouts
 
 Signed-in users can leave [shouts](../../api/operations/shout/) of up to 1000 characters on a profile, 30 an hour. The writer and the
