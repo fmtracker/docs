@@ -59,11 +59,16 @@ Both days belong to it, and without `to` it goes on. A note, a color and a banne
 [`GET /v1/users/{username}/eras`](../../api/operations/listeras/) lists them, latest first, with the plays and the three top albums of each. Send
 `tz` for the time zone the days are in.
 
+## List milestones
+
+[`GET /v1/users/{username}/milestones`](../../api/operations/listmilestones/) returns the plays that were round numbers, such as someone's
+1,000th, and how many plays the next one takes.
+
 ## Show badges
 
 What someone plays earns them badges, such as a streak of 365 days or 1,000 plays of one artist. They are worked out at most once an hour.
 Owners of the site have the `developer` badge, and accounts created on 25 or 26 December 2026, by UTC, have `beta`.
-[`PUT /v1/me/badges`](../../api/operations/showbadges/) chooses up to three for the profile, such as `{"shown": ["streak", "early"]}`. Until then
+[`PUT /v1/me/badges`](../../api/operations/showbadges/) chooses those for the profile, such as `{"shown": ["streak", "early"]}`. Until then
 the first three show, and an empty list shows none.
 
 [`GET /v1/users/{username}/badges`](../../api/operations/listbadges/) returns those, and the others too when the user asks.
