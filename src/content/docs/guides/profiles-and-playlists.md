@@ -13,7 +13,7 @@ description: Set up a profile, follow people and share playlists.
 | `display_name` | Up to 50 characters |
 | `about` | Up to 10,000 characters |
 | `accent` | `default`, `banner`, `cover`, `week` or a color such as `#ffb454`. Pure black and pure white are refused. With `cover` or `week` the profile has no `accent_color` but an `accent_from`, and the app reads the color off the cover of what plays, or off the top albums of the last 7 days |
-| `layout` | The blocks of the profile in their order, such as `[{"type": "shelf", "width": "half"}]`. Each is there once, and an empty list goes back to the standard ones. With `"visibility": "me"` nobody else gets the block, nor the pins, text, shouts, loves or list of playlists it shows. Blocks made of plays only leave the layout: the plays stay readable |
+| `layout` | The blocks of the profile in their order, such as `[{"type": "shelf", "width": "half"}]`. Each is there once, and an empty list goes back to the standard ones. With `"visibility": "me"` nobody else gets the block, nor the pins, eras, text, shouts, loves or list of playlists it shows. Blocks made of plays only leave the layout: the plays stay readable |
 | `is_private` | `true` hides the profile from everyone else |
 
 `PUT /v1/me/avatar` and `PUT /v1/me/banner` take a JPEG, PNG, WebP or GIF image of at most 2 MB as the body. It can be animated. The server does
@@ -28,6 +28,14 @@ it as HTML.
 
 `PUT /v1/me/pins` puts up to 12 albums in an order and one track on the profile, each with a note of up to 300
 characters. It replaces all pins there were. `GET /v1/users/{username}/pins` returns them.
+
+## Name eras of your history
+
+[`POST /v1/me/eras`](../../api/operations/addera/) names a stretch of days, such as `{"title": "The shoegaze winter", "from": "2019-12-01", "to": "2020-03-01"}`.
+Both days belong to it, and without `to` it goes on. A note, a color and a banner are optional. A profile has up to 30.
+
+[`GET /v1/users/{username}/eras`](../../api/operations/listeras/) lists them, latest first, with the plays and the three top albums of each. Send
+`tz` for the time zone the days are in.
 
 ## Leave shouts
 
