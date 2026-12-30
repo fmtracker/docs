@@ -3,7 +3,7 @@ import { parse } from 'yaml';
 
 // femme's spec has no tags, and without them the sidebar is one list of every route.
 const tags = {
-	Accounts: /^\/v1\/(auth\/|me$|me\/(avatar|banner|password|tokens))/,
+	Accounts: /^\/v1\/(auth\/|me$|me\/(avatar|banner|password|theme|tokens))/,
 	Scrobbling: /^\/v1\/(scrobbles|now-playing|me\/covers)/,
 	'Users and statistics': /^\/v1\/users($|\/{username}($|\/(now-playing|scrobbles|stats|top)))/,
 	Discovery: /^\/v1\/(charts|me\/(neighbours|recommendations)|users\/{username}\/(similarity|shared))/,
