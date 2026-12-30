@@ -62,6 +62,7 @@ Both days belong to it, and without `to` it goes on. A note, a color and a banne
 ## Show badges
 
 What someone plays earns them badges, such as a streak of 365 days or 1,000 plays of one artist. They are worked out at most once an hour.
+Owners of the site have the `developer` badge, and accounts created on 25 or 26 December 2026, by UTC, have `beta`.
 [`PUT /v1/me/badges`](../../api/operations/showbadges/) chooses up to three for the profile, such as `{"shown": ["streak", "early"]}`. Until then
 the first three show, and an empty list shows none.
 
