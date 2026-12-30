@@ -14,6 +14,7 @@ description: Set up a profile, follow people and share playlists.
 | `about` | Up to 10,000 characters |
 | `accent` | `default`, `banner`, `cover`, `week` or a color such as `#ffb454`. Pure black and pure white are refused. With `cover` or `week` the profile has no `accent_color` but an `accent_from`, and the app reads the color off the cover of what plays, or off the top albums of the last 7 days |
 | `layout` | The blocks of the profile in their order, such as `[{"type": "shelf", "width": "half"}]`. Each is there once, and an empty list goes back to the standard ones. With `"visibility": "me"` nobody else gets the block, nor the pins, eras, text, shouts, loves or list of playlists it shows. Blocks made of plays only leave the layout: the plays stay readable |
+| `theme` | How it looks. See [below](#choose-a-theme) |
 | `is_private` | `true` hides the profile from everyone else |
 
 `PUT /v1/me/avatar` and `PUT /v1/me/banner` take a JPEG, PNG, WebP or GIF image of at most 2 MB as the body. It can be animated. The server does
@@ -23,6 +24,24 @@ not look into images. An app that sets a banner works out its color and sends it
 The API returns `about` exactly as the user typed it, Markdown and HTML included. Sanitize it before you show
 it as HTML.
 :::
+
+## Choose a theme
+
+`theme` in [`PATCH /v1/me`](../../api/operations/updateme/) sets how the profile looks, such as
+`{"font": "serif", "corners": "round", "texture": "dots", "cards": "glass"}`. All four parts are needed, and there are no other choices.
+
+[`PUT /v1/me/theme`](../../api/operations/copytheme/) with `{"from": "ada"}` takes over the theme and the color of someone else's profile. The
+copy names who made it, as `by`, until its user changes it.
+
+## Put a card on your own page
+
+`https://fm.elisiei.cc/user/{username}/card.svg` is a picture of what someone plays or played last, in their theme. It works in a README on GitHub:
+
+```md
+[![What I play](https://fm.elisiei.cc/user/ada/card.svg)](https://fm.elisiei.cc/user/ada)
+```
+
+A private profile has no card.
 
 ## Pin albums and a track
 
