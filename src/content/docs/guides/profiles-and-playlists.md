@@ -28,7 +28,9 @@ it as HTML.
 ## Choose a theme
 
 `theme` in [`PATCH /v1/me`](../../api/operations/updateme/) sets how the profile looks, such as
-`{"font": "serif", "corners": "round", "texture": "dots", "cards": "glass"}`. All four parts are needed, and there are no other choices.
+`{"font": "serif", "corners": "round", "texture": "dots", "cards": "glass"}`. All four parts are needed. `font` can also be the name of a
+font of [Google Fonts](https://fonts.google.com), such as `Playfair Display`. The website shows it, and leaves out fonts of symbols. For the
+other parts there is a fixed set of choices.
 
 [`PUT /v1/me/theme`](../../api/operations/copytheme/) with `{"from": "ada"}` takes over the theme and the color of someone else's profile. The
 copy names who made it, as `by`, until its user changes it.
