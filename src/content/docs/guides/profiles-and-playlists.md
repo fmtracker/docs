@@ -14,6 +14,7 @@ description: Set up a profile, follow people and share playlists.
 | `about` | Up to 10,000 characters |
 | `accent` | `default`, `banner`, `cover`, `week` or a color such as `#ffb454`. Pure black and pure white are refused. With `cover` or `week` the profile has no `accent_color` but an `accent_from`, and the app reads the color off the cover of what plays, or off the top albums of the last 7 days |
 | `layout` | The blocks of the profile in their order, such as `[{"type": "shelf", "width": "half"}]`. Each is there once, and an empty list goes back to the standard ones. With `"visibility": "me"` nobody else gets the block, nor the pins, eras, text, shouts, loves or list of playlists it shows. Blocks made of plays only leave the layout: the plays stay readable |
+| `background_blur` | `true` blurs the background behind what is written |
 | `theme` | How it looks. See [below](#choose-a-theme) |
 | `is_private` | `true` hides the profile from everyone else |
 
