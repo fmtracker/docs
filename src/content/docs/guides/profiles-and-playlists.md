@@ -17,7 +17,7 @@ description: Set up a profile, follow people and share playlists.
 | `theme` | How it looks. See [below](#choose-a-theme) |
 | `is_private` | `true` hides the profile from everyone else |
 
-`PUT /v1/me/avatar` and `PUT /v1/me/banner` take a JPEG, PNG, WebP or GIF image of at most 2 MB as the body. It can be animated. The server does
+`PUT /v1/me/avatar`, `PUT /v1/me/banner` and `PUT /v1/me/background` take a JPEG, PNG, WebP or GIF image of at most 2 MB as the body. It can be animated. The server does
 not look into images. An app that sets a banner works out its color and sends it as `banner_color`.
 
 :::caution[Sanitize the about text]
