@@ -21,7 +21,7 @@ ignores browsers and video players. Plays wait on disk while the server is down.
 On Linux, put the address and token in `~/.config/macht/env`:
 
 ```sh
-FEMME_URL=https://api.femme.elisiei.cc
+FEMME_URL=https://api.fmtracker.net
 FEMME_TOKEN=paste-the-token-here
 ```
 
@@ -34,10 +34,10 @@ Windows. `macht --list` shows the players it sees.
 address and the token there.
 
 The original [Web Scrobbler](https://web-scrobbler.com) works through ListenBrainz. In its ListenBrainz account settings,
-set the API URL to `https://api.femme.elisiei.cc/webscrobbler` and the token to your API token. Its love button always goes to
+set the API URL to `https://api.fmtracker.net/webscrobbler` and the token to your API token. Its love button always goes to
 listenbrainz.org, so it does not reach FmTracker.
 
 ## ListenBrainz players
 
-Most players ask for the base address, such as `https://api.femme.elisiei.cc`, and a token. The routes are
+Most players ask for the base address, such as `https://api.fmtracker.net`, and a token. The routes are
 [`/1/submit-listens`](../../api/operations/submitlistens/) and [`/1/validate-token`](../../api/operations/validatetoken/).

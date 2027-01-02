@@ -43,7 +43,7 @@ Separate two scopes with a space. No scope reaches account management.
    padding.
 
    ```text
-   https://api.femme.elisiei.cc/oauth/authorize
+   https://api.fmtracker.net/oauth/authorize
      ?response_type=code
      &client_id=<client_id>
      &redirect_uri=https://app.example.com/callback

@@ -6,14 +6,14 @@ description: Point an app made for Last.fm at FmTracker.
 An app made for Last.fm works when it lets you change the server address. Set the address to:
 
 ```text
-https://api.femme.elisiei.cc/2.0/
+https://api.fmtracker.net/2.0/
 ```
 
 | App | Where to set the address |
 |---|---|
 | Pano Scrobbler | Add a GNU FM account with the API address |
 | multi-scrobbler | A Libre.fm client or source with `urlBase`. Needs HTTPS |
-| pylast | Pass `ws_server=("api.femme.elisiei.cc", "/2.0/")` to `_Network`. Needs HTTPS |
+| pylast | Pass `ws_server=("api.fmtracker.net", "/2.0/")` to `_Network`. Needs HTTPS |
 
 To bring your plays along, [import your history](../../guides/move-history/#from-lastfm).
 

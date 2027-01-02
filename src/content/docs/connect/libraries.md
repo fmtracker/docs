@@ -20,7 +20,7 @@ cd ../my-app && npm install ../libjs
 ```ts
 import { Client, FmtrackerError } from '@fmtracker/libjs';
 
-const client = new Client('https://api.femme.elisiei.cc', { token });
+const client = new Client('https://api.fmtracker.net', { token });
 
 await client.submitScrobbles([
   { artist: 'Portishead', title: 'Roads', listened_at: new Date() },
@@ -48,7 +48,7 @@ The package of [libgo](https://github.com/fmtracker/libgo) is called `fmtracker`
 ```go
 import fmtracker "github.com/fmtracker/libgo"
 
-client, err := fmtracker.NewClient("https://api.femme.elisiei.cc", fmtracker.WithToken(token))
+client, err := fmtracker.NewClient("https://api.fmtracker.net", fmtracker.WithToken(token))
 if err != nil {
 	return err
 }

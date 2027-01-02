@@ -17,4 +17,4 @@ free and most reads need no account.
 
 ## The server address
 
-The API is at `https://api.femme.elisiei.cc`. If you [run your own server](./self-hosting/), use its address instead.
+The API is at `https://api.fmtracker.net`. If you [run your own server](./self-hosting/), use its address instead.
