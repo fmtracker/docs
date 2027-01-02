@@ -6,7 +6,7 @@ description: Create an account, send a play and read it back with curl.
 You need `curl` and `jq`.
 
 ```sh
-export FMTRACKER=https://api.femme.elisiei.cc
+export FMTRACKER=https://api.fmtracker.net
 ```
 
 ## 1. Create an account

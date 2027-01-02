@@ -45,7 +45,7 @@ The compatible routes use the error format of their own protocol. OAuth routes r
 
 The server counts reads without a user's token per address and minute:
 
-| Read | `api.femme.elisiei.cc` | Default on your own server |
+| Read | `api.fmtracker.net` | Default on your own server |
 |---|---|---|
 | Without a token or key | 1200 a minute | 120 a minute |
 | With an API key | 1200 a minute | 600 a minute |
@@ -78,4 +78,4 @@ A `304` saves the download, but it still counts as a read. Browsers do this by t
 A page on another origin can call the API only when the server sets
 [`FEMME_CORS_ORIGIN`](../self-hosting/#settings). The two ListenBrainz submission routes accept every origin.
 
-`api.femme.elisiei.cc` does not set it, so call that server from your backend, not from a page.
+`api.fmtracker.net` does not set it, so call that server from your backend, not from a page.

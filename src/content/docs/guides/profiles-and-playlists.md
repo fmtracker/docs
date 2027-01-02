@@ -38,10 +38,10 @@ copy names who made it, as `by`, until its user changes it.
 
 ## Put a card on your own page
 
-`https://fm.elisiei.cc/user/{username}/card.svg` is a picture of what someone plays or played last, in their theme. It works in a README on GitHub:
+`https://fmtracker.net/user/{username}/card.svg` is a picture of what someone plays or played last, in their theme. It works in a README on GitHub:
 
 ```md
-[![What I play](https://fm.elisiei.cc/user/ada/card.svg)](https://fm.elisiei.cc/user/ada)
+[![What I play](https://fmtracker.net/user/ada/card.svg)](https://fmtracker.net/user/ada)
 ```
 
 Discord shows no SVG, so send it `card.png` there. That one is always in the standard font, and leaves out a title or name in a script the font

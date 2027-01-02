@@ -19,7 +19,7 @@ live.addEventListener('now_playing', (event) => {
 });
 ```
 
-The server needs your website in [`FEMME_CORS_ORIGIN`](../../self-hosting/#settings). `api.femme.elisiei.cc` does not set it,
+The server needs your website in [`FEMME_CORS_ORIGIN`](../../self-hosting/#settings). `api.fmtracker.net` does not set it,
 so read its streams in your backend.
 
 ## Private profiles

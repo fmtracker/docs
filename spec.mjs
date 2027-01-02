@@ -29,7 +29,7 @@ export function taggedSpec() {
 	}
 	spec.tags = Object.keys(tags).map((name) => ({ name }));
 	spec.info.title = 'FmTracker API';
-	spec.servers = [{ url: 'https://api.femme.elisiei.cc' }];
+	spec.servers = [{ url: 'https://api.fmtracker.net' }];
 	mkdirSync('.astro', { recursive: true });
 	writeFileSync('.astro/openapi.json', JSON.stringify(spec));
 	return '.astro/openapi.json';

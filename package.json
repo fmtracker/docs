@@ -7,7 +7,7 @@
     "build": "astro build --force",
     "preview": "astro preview",
     "test": "npm run build && node scripts/check-links.mjs",
-    "spec": "curl -fsSL --retry 3 https://api.femme.elisiei.cc/openapi.yaml -o openapi.yaml"
+    "spec": "curl -fsSL --retry 3 https://api.fmtracker.net/openapi.yaml -o openapi.yaml"
   },
   "dependencies": {
     "@astrojs/starlight": "^0.43.4",
